@@ -25,6 +25,12 @@ app.post("/run", async (req, res) => {
   res.json(result);
 });
 
+app.get("/problems", (req, res) => {
+  res.json(
+    Object.entries(problems).map(([id, { title, difficulty }]) => ({ id, title, difficulty }))
+  );
+});
+
 app.get("/problems/:id", (req, res) => {
   const problem = problems[req.params.id];
   if (!problem) return res.status(404).json({ error: "problem not found" });
