@@ -2,11 +2,12 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import DifficultyBadge from "../../../components/DifficultyBadge";
 import Editor from "@monaco-editor/react";
+import { apiFetch } from "../../../lib/api";
+import { useAuth } from "../../../components/AuthProvider";
 import { ResultPanel, ReviewPanel } from "../../../components/Panels";
-
-const API = "http://localhost:4000";
 
 export default function ProblemView({ id }) {
   const [problem, setProblem] = useState(null);
@@ -14,9 +15,11 @@ export default function ProblemView({ id }) {
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
+  const router = useRouter();
+  const { user } = useAuth();
 
   useEffect(() => {
-    fetch(`${API}/problems/${id}`)
+    apiFetch(`/problems/${id}`)
       .then(async (r) => {
         const data = await r.json();
         if (!r.ok) throw new Error(data.error ?? "problem not found");
@@ -37,11 +40,14 @@ export default function ProblemView({ id }) {
     setResult(null);
     setError("");
     try {
-      const r = await fetch(`${API}/submit`, {
+      const r = await apiFetch("/submit", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ problemId: id, code }),
       });
+      if (r.status === 401) {
+        router.push(`/login?next=${encodeURIComponent(`/problems/${id}`)}`);
+        return;
+      }
       setResult(await r.json());
     } catch {
       setError("Submission failed. Is the backend running?");
@@ -51,7 +57,7 @@ export default function ProblemView({ id }) {
   }
 
   return (
-    <main className="flex h-screen bg-zinc-950 text-zinc-100">
+    <main className="flex min-h-0 flex-1 bg-zinc-950 text-zinc-100">
       <section className="w-2/5 overflow-y-auto border-r border-zinc-800 p-6">
         <Link href="/" className="text-sm text-zinc-400 hover:text-zinc-200">
           ← All problems
@@ -97,7 +103,7 @@ export default function ProblemView({ id }) {
             disabled={loading}
             className="rounded bg-emerald-600 px-5 py-2 font-medium hover:bg-emerald-500 disabled:opacity-50"
           >
-            {loading ? "Running tests and reviewing..." : "Submit"}
+            {loading ? "Running tests and reviewing..." : user === null ? "Log in to submit" : "Submit"}
           </button>
         </div>
       </section>

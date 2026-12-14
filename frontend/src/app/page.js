@@ -2,28 +2,24 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { apiFetch } from "../lib/api";
 import DifficultyBadge from "../components/DifficultyBadge";
-
-const API = "http://localhost:4000";
 
 export default function Home() {
   const [problems, setProblems] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`${API}/problems`)
+    apiFetch("/problems")
       .then((r) => r.json())
       .then(setProblems)
       .catch(() => setError("Could not reach the backend. Is it running on port 4000?"));
   }, []);
 
   return (
-    <main className="min-h-screen bg-zinc-950 p-6 text-zinc-100">
+    <main className="flex-1 bg-zinc-950 p-6 text-zinc-100">
       <div className="mx-auto max-w-2xl">
-        <div className="flex items-baseline justify-between">
-          <h1 className="text-2xl font-semibold">CodeAndWeep</h1>
-          <Link href="/history" className="text-sm text-zinc-400 hover:text-zinc-100">History</Link>
-        </div>
+        <h1 className="text-2xl font-semibold">CodeAndWeep</h1>
         <p className="mt-2 text-zinc-400">Pick a problem. Write Python. Get reviewed like it&apos;s a real interview.</p>
 
         {error && <p className="mt-6 text-red-400">{error}</p>}

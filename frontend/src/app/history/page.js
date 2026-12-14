@@ -2,22 +2,30 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import { apiFetch } from "../../lib/api";
+import RequireLogin from "../../components/RequireLogin";
 
-const API = "http://localhost:4000";
+export default function HistoryPage() {
+  return (
+    <RequireLogin>
+      <History />
+    </RequireLogin>
+  );
+}
 
-export default function History() {
+function History() {
   const [rows, setRows] = useState(null);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    fetch(`${API}/submissions`)
+    apiFetch("/submissions")
       .then((r) => (r.ok ? r.json() : Promise.reject()))
       .then(setRows)
       .catch(() => setError("Could not load history. Is the backend running with the database up?"));
   }, []);
 
   return (
-    <main className="min-h-screen bg-zinc-950 p-6 text-zinc-100">
+    <main className="flex-1 bg-zinc-950 p-6 text-zinc-100">
       <div className="mx-auto max-w-3xl">
         <Link href="/" className="text-sm text-zinc-400 hover:text-zinc-100">← Problems</Link>
         <h1 className="mt-2 text-2xl font-semibold">Submission history</h1>
