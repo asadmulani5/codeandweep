@@ -8,7 +8,7 @@ I was grinding LeetCode and only ever getting "Accepted" or "Wrong Answer." Mock
 
 - Monaco editor in the browser
 - Every submission runs in its own Docker container: no network, 128 MB RAM, half a CPU, a process limit, and a 5 second timeout. The backend also kills the container by name if it hangs.
-- Hidden test cases (only Two Sum so far)
+- Hidden test cases for 8 classic problems (Two Sum, Valid Parentheses, Binary Search and others), with a problem picker
 - Claude reviews the code and returns a verdict, time/space complexity, strengths, issues, and a follow-up question
 - If the AI call fails you still get your test results. If Docker is down, the review is skipped instead of guessing.
 
@@ -54,7 +54,7 @@ npm run dev        # localhost:3000
 
 ## Next up
 
-- more problems
+- more problems (8 so far)
 - Postgres for submission history
 - user accounts
 - tracking repeat mistakes across submissions (the main thing I'm working toward)
