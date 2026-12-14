@@ -38,3 +38,11 @@
 - Added GET /problems (id, title, difficulty only, no tests)
 - Frontend: home page lists problems with difficulty badges; editor UI moved to /problems/[id] and loads that problem's starter code
 - Learned: this Next.js version has Cache Components on, so reading params needs a Suspense boundary. The route is a small server page that awaits params, plus a client ProblemView
+
+## Dec 14, 2026
+- Added Postgres (docker-compose.yml, postgres:16-alpine, named volume) and backend/.env.example
+- Added Prisma 7 with Problem and Submission models. Problems are upserted from problems.js on server start and by npm run db:seed. problems.js stays the source of truth
+- /submit now saves every result (including the review) and returns the submission id. If the save fails the response still goes out
+- Added GET /submissions (latest 50) and GET /submissions/:id
+- Frontend: /history list and /history/[id] detail with code, test results and review. Moved ResultPanel and ReviewPanel into components/Panels.js so both pages share them
+- Learned: Prisma 7 needs a driver adapter (@prisma/adapter-pg) and keeps the DB url in prisma.config.ts. The CLI does not read .env itself, so the db scripts use node --env-file

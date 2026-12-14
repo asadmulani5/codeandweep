@@ -7,6 +7,7 @@ I was grinding LeetCode and only ever getting "Accepted" or "Wrong Answer." Mock
 ## What works right now
 
 - Monaco editor in the browser
+- Every submission and its review is saved in Postgres, with a /history page to look back at them
 - Every submission runs in its own Docker container: no network, 128 MB RAM, half a CPU, a process limit, and a 5 second timeout. The backend also kills the container by name if it hangs.
 - Hidden test cases for 8 classic problems (Two Sum, Valid Parentheses, Binary Search and others), with a problem picker
 - Claude reviews the code and returns a verdict, time/space complexity, strengths, issues, and a follow-up question
@@ -35,16 +36,21 @@ Next.js 16, Tailwind, Monaco · Node 24, Express 5 · Docker (python:3.13-alpine
 
 ## Running it locally
 
-You need Node 24, Docker Desktop running, and an Anthropic API key.
+You need Node 24, Docker Desktop running, and an Anthropic API key. Submission history is stored in Postgres, which runs in Docker too.
 
 ```bash
 git clone https://github.com/asadmulani5/codeandweep.git
 cd codeandweep
 
+# start Postgres (data lives in a named volume)
+docker compose up -d
+
 cd backend
 npm install
-echo "ANTHROPIC_API_KEY=your-key" > .env
-npm run dev        # localhost:4000
+cp .env.example .env     # then put your real ANTHROPIC_API_KEY in it
+npm run db:migrate       # creates the tables
+npm run db:seed          # loads the problems (the server also syncs them on start)
+npm run dev              # localhost:4000
 
 # in another terminal
 cd frontend
@@ -55,7 +61,6 @@ npm run dev        # localhost:3000
 ## Next up
 
 - more problems (8 so far)
-- Postgres for submission history
 - user accounts
 - tracking repeat mistakes across submissions (the main thing I'm working toward)
 - deploying it
