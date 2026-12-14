@@ -1,0 +1,32 @@
+generator client {
+  provider = "prisma-client"
+  output   = "../generated/prisma"
+  importFileExtension = "ts"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+model Problem {
+  id          String       @id
+  title       String
+  difficulty  String
+  description String
+  submissions Submission[]
+}
+
+model Submission {
+  id        Int      @id @default(autoincrement())
+  problemId String
+  problem   Problem  @relation(fields: [problemId], references: [id])
+  code      String
+  status    String
+  passed    Int?
+  total     Int?
+  results   Json?
+  review    Json?
+  createdAt DateTime @default(now())
+
+  @@index([createdAt])
+}
