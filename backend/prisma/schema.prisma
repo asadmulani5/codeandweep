@@ -16,8 +16,19 @@ model Problem {
   submissions Submission[]
 }
 
+model User {
+  id           Int          @id @default(autoincrement())
+  email        String       @unique
+  passwordHash String
+  createdAt    DateTime     @default(now())
+  submissions  Submission[]
+}
+
 model Submission {
   id        Int      @id @default(autoincrement())
+  // Null for submissions made before accounts existed. Those are never shown to anyone.
+  userId    Int?
+  user      User?    @relation(fields: [userId], references: [id])
   problemId String
   problem   Problem  @relation(fields: [problemId], references: [id])
   code      String
@@ -28,5 +39,5 @@ model Submission {
   review    Json?
   createdAt DateTime @default(now())
 
-  @@index([createdAt])
+  @@index([userId, createdAt])
 }
