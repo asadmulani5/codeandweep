@@ -7,6 +7,7 @@ I was grinding LeetCode and only ever getting "Accepted" or "Wrong Answer." Mock
 ## What works right now
 
 - Monaco editor in the browser
+- Accounts: sign up and log in (bcrypt, JWT in an httpOnly cookie). Submitting and history need a login, and you only ever see your own submissions
 - Every submission and its review is saved in Postgres, with a /history page to look back at them
 - Every submission runs in its own Docker container: no network, 128 MB RAM, half a CPU, a process limit, and a 5 second timeout. The backend also kills the container by name if it hangs.
 - Hidden test cases for 8 classic problems (Two Sum, Valid Parentheses, Binary Search and others), with a problem picker
@@ -47,10 +48,11 @@ docker compose up -d
 
 cd backend
 npm install
-cp .env.example .env     # then put your real ANTHROPIC_API_KEY in it
+cp .env.example .env     # then fill in ANTHROPIC_API_KEY and JWT_SECRET (openssl rand -hex 32)
 npm run db:migrate       # creates the tables
 npm run db:seed          # loads the problems (the server also syncs them on start)
 npm run dev              # localhost:4000
+npm test                 # optional: auth and per-user history tests (needs Postgres up)
 
 # in another terminal
 cd frontend
@@ -61,7 +63,6 @@ npm run dev        # localhost:3000
 ## Next up
 
 - more problems (8 so far)
-- user accounts
 - tracking repeat mistakes across submissions (the main thing I'm working toward)
 - deploying it
 

@@ -46,3 +46,12 @@
 - Added GET /submissions (latest 50) and GET /submissions/:id
 - Frontend: /history list and /history/[id] detail with code, test results and review. Moved ResultPanel and ReviewPanel into components/Panels.js so both pages share them
 - Learned: Prisma 7 needs a driver adapter (@prisma/adapter-pg) and keeps the DB url in prisma.config.ts. The CLI does not read .env itself, so the db scripts use node --env-file
+
+## Dec 15, 2026
+- Added User model (unique email, bcrypt hash) and Submission.userId. Old submissions with no owner stay in the table but every query filters by userId, so nobody sees them
+- Added POST /auth/signup, /auth/login, /auth/logout and GET /auth/me. Session is a 7 day JWT in an httpOnly, sameSite=lax cookie. The server refuses to start without a JWT_SECRET of 32+ characters
+- /submit, /submissions and /submissions/:id require login. Another user's submission returns 404, not 403
+- Validation: email format, password 8 to 72 bytes (bcrypt ignores the rest). Rate limits: 10 signup/login attempts per 15 minutes per IP, 300 requests per 15 minutes on all /auth routes
+- CORS now allows credentials from http://localhost:3000 only. All frontend calls go through lib/api.js, which sends cookies
+- Frontend: login and signup pages, header with email and log out, /history redirects to /login and back
+- Tests: npm test runs 9 checks, including that two users cannot see each other's history. Used bcryptjs instead of bcrypt because native installs are blocked here
