@@ -4,7 +4,7 @@
   "description": "API server for CodeAndWeep, an AI mock interview platform",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "node --env-file=.env --test-force-exit --test \"test/*.test.js\"",
     "dev": "node --env-file=.env --watch index.js",
     "verify": "node scripts/verify-problems.js",
     "db:migrate": "node --env-file=.env ./node_modules/prisma/build/index.js migrate deploy && node --env-file=.env ./node_modules/prisma/build/index.js generate",
