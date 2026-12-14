@@ -20,7 +20,10 @@ export default function Home() {
   return (
     <main className="min-h-screen bg-zinc-950 p-6 text-zinc-100">
       <div className="mx-auto max-w-2xl">
-        <h1 className="text-2xl font-semibold">CodeAndWeep</h1>
+        <div className="flex items-baseline justify-between">
+          <h1 className="text-2xl font-semibold">CodeAndWeep</h1>
+          <Link href="/history" className="text-sm text-zinc-400 hover:text-zinc-100">History</Link>
+        </div>
         <p className="mt-2 text-zinc-400">Pick a problem. Write Python. Get reviewed like it&apos;s a real interview.</p>
 
         {error && <p className="mt-6 text-red-400">{error}</p>}
