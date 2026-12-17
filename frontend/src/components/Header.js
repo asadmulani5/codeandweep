@@ -13,6 +13,7 @@ export default function Header() {
       <div className="flex items-center gap-6">
         <Link href="/" className="font-semibold">CodeAndWeep</Link>
         {user && <Link href="/history" className="text-zinc-400 hover:text-zinc-100">History</Link>}
+        {user && <Link href="/profile" className="text-zinc-400 hover:text-zinc-100">Profile</Link>}
       </div>
       <div className="flex items-center gap-4">
         {user === undefined ? null : user ? (
