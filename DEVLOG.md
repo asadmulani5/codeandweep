@@ -75,3 +75,4 @@
 
 ## Dec 17, 2026 (README)
 - README now covers the profile page, the hardening and CI. Next up list updated: repeat-mistake tracking is done, deploying and a longer trend chart are what's left
+- Added a profile page screenshot and a short "Weakness profile" section to the README
