@@ -55,3 +55,6 @@
 - CORS now allows credentials from http://localhost:3000 only. All frontend calls go through lib/api.js, which sends cookies
 - Frontend: login and signup pages, header with email and log out, /history redirects to /login and back
 - Tests: npm test runs 9 checks, including that two users cannot see each other's history. Used bcryptjs instead of bcrypt because native installs are blocked here
+
+## Dec 17, 2026
+- Verified login isolation through the real /submit route with the judge and Claude mocked (app.js exports a `deps` object the tests override). New tests: unauthenticated /submit and /submissions are rejected and save nothing, two users never see each other's submissions, a userId in the request body is ignored, ownerless legacy rows are never returned. Nothing needed fixing

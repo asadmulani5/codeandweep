@@ -9,6 +9,10 @@ import { prisma } from "./db.js";
 import { authRouter, loadUser, requireAuth } from "./auth.js";
 export const app = express();
 
+// Tests replace these to avoid Docker and the Claude API.
+export const deps = { judge, reviewCode };
+
+
 app.use(cors({ origin: "http://localhost:3000", credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
@@ -50,11 +54,11 @@ app.post("/submit", requireAuth, async (req, res) => {
   if (typeof code !== "string" || code.length === 0 || code.length > 10000) {
     return res.status(400).json({ error: "code must be a string of 1-10000 characters" });
   }
-    const result = await judge(problem, code);
+  const result = await deps.judge(problem, code);
 
   let review = null;
   if (result.status !== "unavailable") try {
-    review = await reviewCode(problem, code, result);
+    review = await deps.reviewCode(problem, code, result);
   } catch (err) {
     console.error("AI review failed:", err.message);
   }
