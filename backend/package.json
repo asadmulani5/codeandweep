@@ -4,11 +4,11 @@
   "description": "API server for CodeAndWeep, an AI mock interview platform",
   "main": "index.js",
   "scripts": {
-    "test": "node --env-file=.env --test-force-exit --test \"test/*.test.js\"",
-    "dev": "node --env-file=.env --watch index.js",
+    "test": "node --env-file-if-exists=.env --test-force-exit --test \"test/*.test.js\"",
+    "dev": "node --env-file-if-exists=.env --watch index.js",
     "verify": "node scripts/verify-problems.js",
-    "db:migrate": "node --env-file=.env ./node_modules/prisma/build/index.js migrate deploy && node --env-file=.env ./node_modules/prisma/build/index.js generate",
-    "db:seed": "node --env-file=.env prisma/seed.js"
+    "db:migrate": "node --env-file-if-exists=.env ./node_modules/prisma/build/index.js migrate deploy && node --env-file-if-exists=.env ./node_modules/prisma/build/index.js generate",
+    "db:seed": "node --env-file-if-exists=.env prisma/seed.js"
   },
   "keywords": [],
   "author": "Asad Mulani",

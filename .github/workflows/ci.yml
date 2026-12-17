@@ -1,0 +1,55 @@
+name: CI
+
+on: push
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: codeandweep
+          POSTGRES_PASSWORD: codeandweep
+          POSTGRES_DB: codeandweep
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U codeandweep"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+    env:
+      DATABASE_URL: postgresql://codeandweep:codeandweep@localhost:5432/codeandweep
+      JWT_SECRET: ci-only-secret-ci-only-secret-ci-only-1234
+      # Never used: the tests replace the judge and the Claude calls with mocks.
+      ANTHROPIC_API_KEY: ci-not-a-real-key
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: backend/package-lock.json
+      - run: npm ci
+      - run: npm run db:migrate
+      - run: npm run test
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: frontend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run build

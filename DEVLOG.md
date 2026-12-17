@@ -69,3 +69,6 @@
 - Claude calls time out after 30 seconds with one retry, so a hung call cannot hold a request open. The client is now created on first use, so tests and CI need no API key
 - /submit is limited to 20 per 10 minutes per user (each one costs a container and a Claude call). /run needs no login, so it is limited to 30 per 10 minutes per IP
 - Frontend lint was already clean. Tests: 24
+
+## Dec 17, 2026 (CI)
+- GitHub Actions workflow on every push: backend job (Postgres 16 service, npm ci, migrate, tests with Docker and Claude mocked) and frontend job (npm ci, lint, build). The backend npm scripts now use --env-file-if-exists so they run in CI with no .env
