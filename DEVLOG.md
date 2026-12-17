@@ -63,3 +63,9 @@
 - GET /profile/coaching: Claude writes a short note from tag counts only, never code. Cached per user in CoachingSummary, regenerated at most once a day, stale copy served if Claude fails
 - Frontend: /profile page and a Profile link in the header
 - Tests: 21 now (tag cleaning, aggregation, endpoints, cache behaviour, no code in the coaching input)
+
+## Dec 17, 2026 (hardening)
+- helmet on every response, JSON body limit of 64kb (code is capped at 10000 characters, the rest is room for multibyte text and escaping), and JSON error responses for oversized or malformed bodies instead of Express's HTML page
+- Claude calls time out after 30 seconds with one retry, so a hung call cannot hold a request open. The client is now created on first use, so tests and CI need no API key
+- /submit is limited to 20 per 10 minutes per user (each one costs a container and a Claude call). /run needs no login, so it is limited to 30 per 10 minutes per IP
+- Frontend lint was already clean. Tests: 24
