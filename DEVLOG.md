@@ -58,3 +58,8 @@
 
 ## Dec 17, 2026
 - Verified login isolation through the real /submit route with the judge and Claude mocked (app.js exports a `deps` object the tests override). New tests: unauthenticated /submit and /submissions are rejected and save nothing, two users never see each other's submissions, a userId in the request body is ignored, ownerless legacy rows are never returned. Nothing needed fixing
+- Weakness profile. reviewer.js now asks Claude for "mistakeTags" from a fixed list of 9; unknown tags are dropped before saving. Submission got `mistakeTags` and a `tagged` flag (false for old rows and failed reviews, so "no mistakes" is never confused with "not reviewed"). Migration 20261217000000
+- GET /profile/weaknesses: counts per tag over the last 20 tagged submissions, trend (last 5 vs the earlier ones, 20 point swing in share of submissions), worst problem per tag, and a "practice next" pick. Each problem in problems.js now lists which tags it practices
+- GET /profile/coaching: Claude writes a short note from tag counts only, never code. Cached per user in CoachingSummary, regenerated at most once a day, stale copy served if Claude fails
+- Frontend: /profile page and a Profile link in the header
+- Tests: 21 now (tag cleaning, aggregation, endpoints, cache behaviour, no code in the coaching input)
