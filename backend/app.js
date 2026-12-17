@@ -4,13 +4,14 @@ import cookieParser from "cookie-parser";
 import { runPython } from "./runner.js";
 import { problems } from "./problems.js";
 import { judge } from "./judge.js";
-import { reviewCode } from "./reviewer.js";
+import { reviewCode, coachingSummary } from "./reviewer.js";
 import { prisma } from "./db.js";
 import { authRouter, loadUser, requireAuth } from "./auth.js";
+import { profileRouter, coachingRoute } from "./profileRoutes.js";
 export const app = express();
 
 // Tests replace these to avoid Docker and the Claude API.
-export const deps = { judge, reviewCode };
+export const deps = { judge, reviewCode, coachingSummary };
 
 
 app.use(cors({ origin: "http://localhost:3000", credentials: true }));
@@ -18,6 +19,8 @@ app.use(express.json());
 app.use(cookieParser());
 app.use(loadUser);
 app.use("/auth", authRouter);
+profileRouter.get("/coaching", coachingRoute(deps));
+app.use("/profile", profileRouter);
 
 app.get("/health", (req, res) => {
   res.json({ status: "ok" });
@@ -43,7 +46,7 @@ app.get("/problems", (req, res) => {
 app.get("/problems/:id", (req, res) => {
   const problem = problems[req.params.id];
   if (!problem) return res.status(404).json({ error: "problem not found" });
-  const { tests, ...publicInfo } = problem;
+  const { tests, skills, ...publicInfo } = problem;
   res.json({ ...publicInfo, examples: tests.slice(0, 2) });
 });
 
@@ -75,6 +78,8 @@ app.post("/submit", requireAuth, async (req, res) => {
         total: result.total ?? null,
         results: result,
         review: review ?? undefined,
+        mistakeTags: review?.mistakeTags ?? [],
+        tagged: Array.isArray(review?.mistakeTags),
       },
     });
     id = saved.id;
