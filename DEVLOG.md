@@ -72,3 +72,6 @@
 
 ## Dec 17, 2026 (CI)
 - GitHub Actions workflow on every push: backend job (Postgres 16 service, npm ci, migrate, tests with Docker and Claude mocked) and frontend job (npm ci, lint, build). The backend npm scripts now use --env-file-if-exists so they run in CI with no .env
+
+## Dec 17, 2026 (README)
+- README now covers the profile page, the hardening and CI. Next up list updated: repeat-mistake tracking is done, deploying and a longer trend chart are what's left
