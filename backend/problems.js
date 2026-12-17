@@ -2,6 +2,8 @@ export const problems = {
   "two-sum": {
     title: "Two Sum",
     difficulty: "Easy",
+    // Mistake tags this problem is good practice for (used by "Practice next").
+    skills: ["wrong-data-structure", "time-complexity", "edge-cases"],
     functionName: "two_sum",
     description:
       "Given a list of integers nums and an integer target, return the indices of the two numbers that add up to target, in ascending order. Exactly one valid pair exists, and you may not use the same element twice.",
@@ -19,6 +21,8 @@ export const problems = {
   "valid-parentheses": {
     title: "Valid Parentheses",
     difficulty: "Easy",
+    // Mistake tags this problem is good practice for (used by "Practice next").
+    skills: ["wrong-data-structure", "missing-early-return", "edge-cases"],
     functionName: "is_valid",
     description:
       "Given a string s containing only the characters ( ) { } [ ], return True if the brackets are valid, otherwise False. Brackets are valid when every opener is closed by the same type of bracket, in the correct order. An empty string is valid.",
@@ -39,6 +43,8 @@ export const problems = {
   "contains-duplicate": {
     title: "Contains Duplicate",
     difficulty: "Easy",
+    // Mistake tags this problem is good practice for (used by "Practice next").
+    skills: ["wrong-data-structure", "time-complexity", "space-complexity"],
     functionName: "contains_duplicate",
     description:
       "Given a list of integers nums, return True if any value appears at least twice, and False if every element is distinct. The list may be empty.",
@@ -58,6 +64,8 @@ export const problems = {
   "valid-anagram": {
     title: "Valid Anagram",
     difficulty: "Easy",
+    // Mistake tags this problem is good practice for (used by "Practice next").
+    skills: ["wrong-data-structure", "input-validation", "space-complexity"],
     functionName: "is_anagram",
     description:
       "Given two strings s and t, return True if t is an anagram of s (the same characters with the same counts, in any order), otherwise False. The comparison is case-sensitive. Either string may be empty.",
@@ -77,6 +85,8 @@ export const problems = {
   "best-time-to-buy-and-sell-stock": {
     title: "Best Time to Buy and Sell Stock",
     difficulty: "Easy",
+    // Mistake tags this problem is good practice for (used by "Practice next").
+    skills: ["time-complexity", "edge-cases", "incorrect-logic"],
     functionName: "max_profit",
     description:
       "Given a list prices where prices[i] is a stock's price on day i, return the maximum profit from buying on one day and selling on a later day. If no profit is possible, return 0. The list may be empty.",
@@ -96,6 +106,8 @@ export const problems = {
   "maximum-subarray": {
     title: "Maximum Subarray",
     difficulty: "Medium",
+    // Mistake tags this problem is good practice for (used by "Practice next").
+    skills: ["incorrect-logic", "edge-cases", "time-complexity"],
     functionName: "max_sub_array",
     description:
       "Given a non-empty list of integers nums, return the largest sum of any contiguous, non-empty subarray. If every number is negative, the answer is the largest (least negative) single element.",
@@ -115,6 +127,8 @@ export const problems = {
   "binary-search": {
     title: "Binary Search",
     difficulty: "Easy",
+    // Mistake tags this problem is good practice for (used by "Practice next").
+    skills: ["off-by-one", "edge-cases", "missing-early-return"],
     functionName: "search",
     description:
       "Given a list nums of distinct integers sorted in ascending order and an integer target, return the index of target in nums, or -1 if it is not present. Aim for O(log n) time. The list may be empty.",
@@ -134,6 +148,8 @@ export const problems = {
   "merge-intervals": {
     title: "Merge Intervals",
     difficulty: "Medium",
+    // Mistake tags this problem is good practice for (used by "Practice next").
+    skills: ["edge-cases", "incorrect-logic", "off-by-one"],
     functionName: "merge",
     description:
       "Given a list of intervals, where each interval is [start, end] with start <= end, merge all overlapping intervals and return the result sorted by start. Intervals that touch at an endpoint, such as [1, 4] and [4, 5], count as overlapping. The input may be unsorted or empty.",
